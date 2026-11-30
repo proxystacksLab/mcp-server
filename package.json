@@ -1,0 +1,63 @@
+{
+  "name": "@proxystacks/mcp-server",
+  "version": "0.1.0",
+  "description": "Official Model Context Protocol (MCP) server for ProxyStacks Relay: live 21-model USD & off-peak rate lookup, prompt-cache coding cost calculator, endpoint latency probe, and instant config generator for Claude Code, OpenCode, Codex, Cursor, Aider, Zed, and Kilo Code.",
+  "mcpName": "com.proxystacks/relay-mcp",
+  "license": "MIT",
+  "author": "ProxyStacks <support@proxystacks.com> (https://proxystacks.com)",
+  "homepage": "https://proxystacks.com/en/docs",
+  "bugs": {
+    "url": "https://proxystacks.com/en/support",
+    "email": "support@proxystacks.com"
+  },
+  "type": "module",
+  "bin": {
+    "proxystacks-mcp-server": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "server.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "proxystacks",
+    "llm-gateway",
+    "claude-code",
+    "opencode",
+    "codex",
+    "aider",
+    "zed",
+    "kilo-code",
+    "deepseek",
+    "glm",
+    "anthropic",
+    "openai-compatible",
+    "cost-calculator"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proxystacksLab/mcp-server.git"
+  }
+}

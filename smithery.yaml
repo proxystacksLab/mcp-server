@@ -1,0 +1,26 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      relayApiKey:
+        type: string
+        title: ProxyStacks Relay API Key (Optional)
+        description: Optional sk-relay-... API key from https://proxystacks.com for authenticated /v1/models probing. All pricing, off-peak status, cost calculator, and config generator tools work without an API key.
+      preferredRegion:
+        type: string
+        enum:
+          - global
+          - hk
+        default: global
+        title: Default Gateway Region
+        description: Global edge (https://proxystacks.com) or Asia-Pacific HK CN2 low-latency edge (https://hk.proxystacks.com).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: {
+        ...(config.relayApiKey ? { RELAY_API_KEY: config.relayApiKey } : {}),
+        ...(config.preferredRegion ? { RELAY_REGION: config.preferredRegion } : {})
+      }
+    })

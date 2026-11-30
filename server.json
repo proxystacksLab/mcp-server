@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.proxystacks/relay-mcp",
+  "title": "ProxyStacks Relay",
+  "description": "Live 21-model USD & off-peak rates, coding cost calculator, and CLI config generator.",
+  "websiteUrl": "https://proxystacks.com/en/docs",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@proxystacks/mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RELAY_API_KEY",
+          "description": "Optional ProxyStacks Relay API key (sk-relay-...) for authenticated /v1/models probing.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "RELAY_REGION",
+          "description": "Optional preferred endpoint region: 'global' or 'hk' (Asia-Pacific CN2).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/proxystacksLab/mcp-server",
+    "source": "github"
+  }
+}
