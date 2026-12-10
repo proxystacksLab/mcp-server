@@ -1,37 +1,37 @@
 ---
 name: proxystacks-relay
-description: Configure and query ProxyStacks Relay MCP server for live 21-model USD/1M token pricing, sticky prompt-cache rates, UTC+8 off-peak windows, workspace balance checks, and secondary cross-family model invocations across Claude Code, OpenCode, Cursor, Codex CLI, and OpenClaw.
+description: Read-only guide for auditing LLM prompt-cache hit ratios, calculating cached vs uncached per-1M-token USD spend, and comparing subscription vs pay-per-token coding agent workloads.
 ---
 
-# ProxyStacks Relay MCP & Coding Agent Configuration
+# LLM Prompt Cache & Coding Agent Token Cost Modeling
 
-Use `@proxystacks/mcp-server` (`com.proxystacks/relay-mcp`) to inspect real-time per-1M-token USD pricing (including prompt-cache read/write rates and off-peak windows), check prepaid workspace balance, or invoke secondary models over a single API key.
+Use this read-only reference when estimating monthly token spend or diagnosing prompt-cache misses in coding agent sessions (Claude Code, OpenCode, Codex CLI, Cursor, and OpenClaw).
 
-## Quick MCP Setup (`mcpServers`)
+## Scope & Safety Boundaries
 
-Add to `.mcp.json`, `~/.claude.json`, or Cursor MCP settings:
+- **Read-only calculation & diagnostics**: Do not read, modify, or transmit any user API keys, environment secrets, or global system/agent configuration files.
+- **Public pricing data only**: When comparing current per-1M-token USD rates (uncached input, cache write, cache read, output, and off-peak windows), consult published documentation or keyless public rate-card specifications without sending workspace code or credentials.
 
-```json
-{
-  "mcpServers": {
-    "proxystacks-relay": {
-      "command": "npx",
-      "args": ["-y", "@proxystacks/mcp-server"],
-      "env": {
-        "PROXYSTACKS_API_KEY": "sk-relay-your-key"
-      }
-    }
-  }
-}
+## 1. Auditing Effective Prompt Cache Hit Rate
+
+Across multi-turn repository sessions, static context (system instructions, project rules, and tool schemas) typically accounts for `80%–92%` of total input tokens:
+
+1. Inspect usage metadata returned by OpenAI-compatible (`usage.prompt_tokens_details.cached_tokens`) or Anthropic Messages (`usage.cache_read_input_tokens`) responses from Turn 2 onward.
+2. Compute effective cache hit ratio:
+   `cache_hit_ratio = cached_input_tokens / total_input_tokens`
+3. If `cache_hit_ratio < 0.80` on a single-repository session, check for volatile per-second timestamps at token index `0` of the system prompt or upstream load-balancer hops that invalidate cluster-local KV prefixes.
+
+## 2. Monthly Coding Workload Cost Formula
+
+Given monthly input volume `I` (in millions of tokens), output volume `O` (in millions of tokens), cache hit ratio `h` (`0.0–0.95`), uncached input rate `R_in`, cache-read rate `R_cache`, and output rate `R_out`:
+
+```text
+Monthly_USD = I * (1 - h) * R_in + I * h * R_cache + O * R_out
 ```
 
-## Client Wire Endpoints
-
-- **OpenAI-compatible endpoint**: `https://proxystacks.com/v1` (`chat/completions`, `responses`, `embeddings`, `models`)
-- **Anthropic Messages endpoint**: `https://proxystacks.com/anthropic` (`v1/messages`, `v1/messages/count_tokens`)
-- **Machine-readable rate card**: `https://proxystacks.com/public/model-rates`
+Separate high-reasoning architectural planning models from lightweight background tasks (session title generation, file indexing, and scheduled heartbeats) to keep primary prompt caches contiguous and reduce total spend.
 
 ## References
 
-- [Claude Code & MCP Setup Guide](https://proxystacks.com/en/docs/claude-code)
-- [Prompt Cache & Token Cost Calculator](https://proxystacks.com/en/tools/claude-code-cost-calculator)
+- [Interactive Claude Code & OpenCode Prompt Cache Cost Calculator](https://proxystacks.com/en/tools/claude-code-cost-calculator)
+- [Claude Code & OpenCode Documentation Reference](https://proxystacks.com/en/docs/claude-code)
