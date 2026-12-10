@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "proxystacks-relay": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@proxystacks/mcp-server"
+      ],
+      "env": {
+        "PROXYSTACKS_API_KEY": "${PROXYSTACKS_API_KEY}"
+      }
+    }
+  }
+}
