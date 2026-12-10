@@ -76,3 +76,12 @@ claude mcp add proxystacks -- npx -y @proxystacks/mcp-server
 ## License
 
 MIT © [ProxyStacks](https://proxystacks.com)
+
+---
+
+## Open Benchmark Datasets & Engineering Handbook
+
+- **CERN Zenodo 22-Model Rate & KV-Cache Benchmark Dataset (`CC-BY-4.0`)**: [DOI: `10.5281/zenodo.25042896`](https://doi.org/10.5281/zenodo.25042896) · [8-Slide Architecture Deck (`10.5281/zenodo.25043635`)](https://doi.org/10.5281/zenodo.25043635)
+- **4-Chapter Coding Agent LLM Routing Handbook (GitBook + `/llms-full.txt`)**: [coding-agent-llm-routing.gitbook.io](https://coding-agent-llm-routing.gitbook.io/coding-agent-llm-routing-docs)
+- **Monthly Engineering Benchmarks (Buttondown HTML Archive)**: [buttondown.com/proxystacks](https://buttondown.com/proxystacks/archive/december-2026-llm-coding-agent-cost-benchmark-3428/)
+- **Audio Engineering Notes (Spotify Technical Podcast)**: [Agentic Engineering & LLM Cost Notes](https://open.spotify.com/show/02yIl4W6Q6w4TESzi8BJdA)
